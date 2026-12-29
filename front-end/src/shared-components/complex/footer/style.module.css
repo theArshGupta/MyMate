@@ -1,0 +1,64 @@
+.footer {
+  width: 100%;
+  min-height: 100svh;
+  margin-top: 48px;
+  padding: clamp(52px, 6.7vw, 108px) 2.75% 30px;
+  background: #141414;
+  color: #aaa;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.columns {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 32px 1.5%;
+}
+.footer h3 {
+  margin: 0 0 12px;
+  color: #f2f2f2;
+  font-size: inherit;
+  font-weight: 600;
+}
+.footer a, .columns button {
+  font-weight: 400;
+}
+.columns a, .columns button {
+  display: block;
+  width: fit-content;
+  text-align: left;
+  line-height: 1.7;
+}
+.footer a:hover, .columns button:hover {
+  opacity: 1;
+  color: white;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.directory {
+  width: 78%;
+  margin-top: clamp(44px, 5vw, 80px);
+}
+.directory a + a::before {
+  content: "·";
+  display: inline-block;
+  margin: 0 5px;
+  color: #888;
+}
+.bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 60px;
+  border-top: 1px solid #303030;
+  padding-top: 24px;
+}
+.bottom a { color: #eee; font-weight: 600; }
+@media (max-width: 1050px) {
+  .columns { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .directory { width: 100%; }
+}
+@media (max-width: 620px) {
+  .footer { padding-inline: 5%; }
+  .columns { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 16px; }
+}

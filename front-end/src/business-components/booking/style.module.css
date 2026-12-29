@@ -1,0 +1,13 @@
+.booking {
+  max-width: 590px;
+}
+.booking h2 {
+  margin-top: 22px;
+}
+.booking article {
+  box-shadow: 0 16px 60px #0b316b10;
+  padding: 30px;
+}
+.booking select {
+  width: 100%;
+}

@@ -1,0 +1,5 @@
+node_modules/
+.data/
+.env
+front-end/public/bundle.js*
+front-end/public/bundle.css*

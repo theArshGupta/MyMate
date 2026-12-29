@@ -1,0 +1,221 @@
+openapi: 3.0.3
+info:
+  title: Interview Connect
+  version: 1.0.0
+servers:
+  - url: /api
+paths:
+  /auth/me:
+    get:
+      summary: "Current account or null"
+      responses:
+        '200':
+          description: Success
+        default:
+          description: Error with a message field
+  /auth/register:
+    post:
+      summary: "Register a student: name, email, password"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: Success
+        default:
+          description: Error with a message field
+  /auth/login:
+    post:
+      summary: "Sign in: email, password"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: Success
+        default:
+          description: Error with a message field
+  /auth/logout:
+    post:
+      summary: "End session"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: Success
+        default:
+          description: Error with a message field
+  /catalog:
+    get:
+      summary: "List experts and role names"
+      responses:
+        '200':
+          description: Success
+        default:
+          description: Error with a message field
+  /bookings:
+    get:
+      summary: "List own sessions, assigned interviews and busy slots"
+      responses:
+        '200':
+          description: Success
+        default:
+          description: Error with a message field
+  /book:
+    post:
+      summary: "Create or reschedule: expert, role, kind, slot, student, email, phone, optional id"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: Success
+        default:
+          description: Error with a message field
+  /cancel:
+    post:
+      summary: "Cancel an upcoming booking by id"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: Success
+        default:
+          description: Error with a message field
+  /apply:
+    post:
+      summary: "Student application: skills, company, topic, alumni, fee, hours, years"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: Success
+        default:
+          description: Error with a message field
+  /availability:
+    post:
+      summary: "Expert: update hours and fee"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: Success
+        default:
+          description: Error with a message field
+  /request:
+    post:
+      summary: "Programme enquiry: programme, organization, email"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: Success
+        default:
+          description: Error with a message field
+  /admin:
+    get:
+      summary: "Administrator: applications, enquiries and ledger"
+      responses:
+        '200':
+          description: Success
+        default:
+          description: Error with a message field
+  /decision:
+    post:
+      summary: "Administrator: id, approve"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: Success
+        default:
+          description: Error with a message field
+  /meeting:
+    post:
+      summary: "Assigned expert: id, link"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: Success
+        default:
+          description: Error with a message field
+  /feedback:
+    post:
+      summary: "Assigned expert: id, strength, exercise, score"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: Success
+        default:
+          description: Error with a message field
+  /rate:
+    post:
+      summary: "Booking owner: id, rating"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: Success
+        default:
+          description: Error with a message field
+  /settle:
+    post:
+      summary: "Administrator: id, action (receive or payout)"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: Success
+        default:
+          description: Error with a message field

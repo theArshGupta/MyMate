@@ -1,0 +1,225 @@
+[
+  {
+    "title": "System design fundamentals",
+    "items": [
+      {
+        "question": "What is CAP theorem?",
+        "answer": "The CAP theorem says that during a network partition, a distributed system cannot guarantee both linearizable consistency and availability for every request.\n\nConsistency: A read sees the most recent completed write, regardless of which replica handles it.\n\nAvailability: Every request to a working node gets a response that completes the operation.\n\nPartition tolerance: The system continues operating even if groups of nodes cannot communicate.\n\nFor example, suppose two replicas lose contact and one accepts an update. The other replica must either delay or reject reads until it can verify the latest value, or keep answering and risk returning stale data."
+      },
+      {
+        "question": "How is Horizontal scaling different from Vertical scaling?",
+        "answer": "Horizontal scaling refers to the addition of more computing machines to the network that shares the processing and memory workload across a distributed network of devices. In simple words, more instances of servers are added to the existing pool and the traffic load is distributed across these devices in an efficient manner.\n\nVertical scaling refers to the concept of upgrading the resource capacity such as increasing RAM, adding efficient processors etc of a single machine or switching to a new machine with more capacity. The capability of the server can be enhanced without the need for code manipulation.\n\nThis has been demonstrated in the image below:\n\nHorizontal scaling vs. Vertical scaling:\n\nCategory Horizontal ScalingVertical ScalingLoad BalancingRequires load balancing for distributing request traffic across multiple machines.\n\nSince there is just one single machine, the load balancer is not required.\n\nFailure Resilience\n\nThis is more resistant to application failure because if one server fails, traffic is routed to other servers.\n\nThis is more prone to failure as there is only one machine and failure of this results in failure of the entire application.\n\nMachine CommunicationSince there are multiple machines being involved, it is very much necessary to have network communication.\n\nVertical scaling makes use of inter-process communication within the machine which makes it quite fast.\n\nData Consistency\n\nThere exist possibilities of data inconsistencies here because there are different machines for handling different requests which might result in data being out of sync.\n\nAs there is only one machine, there is no issue of data inconsistency.LimitationsSince this scaling requires multiple servers, there might be concerns on budget and space but the scaling of the application can be done as much as needed based on the business needs.\n\nVertical scaling has a limit on the capacity of the resources that are achievable. If the resources are scaled up above this limit, then the application might crash and result in downtime."
+      },
+      {
+        "question": "What do you understand by load balancing? Why is it important in system design?",
+        "answer": "Load balancing refers to the concept of distributing incoming traffic efficiently across a group of various backend servers. These servers are called server pools. Modern-day websites are designed to serve millions of requests from clients and return the responses in a fast and reliable manner. In order to serve these requests, the addition of more servers is required. In such a scenario, it is essential to distribute request traffic efficiently across each server so that they do not face undue loads. Load balancer acts as a traffic police cop facing the requests and routes them across the available servers in a way that not a single server is overwhelmed which could possibly degrade the application performance.\n\nWhen a server goes down, the load balancer redirects traffic to the remaining available servers. When a new server gets added to the configuration, the requests are automatically redirected to it. Following are the benefits of load balancers:\n\nThey help to prevent requests from going to unhealthy or unavailable servers.\n\nHelps to prevent resources overloading.\n\nHelps to eliminate a single point of failure since the requests are routed to available servers whenever a server goes down.\n\nRequests sent to the servers are encrypted and the responses are decrypted. It aids in SSL termination and removes the need to install X.509 certificates on every server.\n\nLoad balancing impacts system security and allows continuous software updates for accomodating changes in the system."
+      },
+      {
+        "question": "What do you understand by Latency, throughput, and availability of a system?",
+        "answer": "Performance is an important factor in system design as it helps in making our services fast and reliable. Following are the three key metrics for measuring the performance:\n\nLatency: This is the time taken in milliseconds for delivering a single message.\n\nThroughput: This is the amount of data successfully transmitted through a system in a given amount of time. It is measured in bits per second.\n\nAvailability: This determines the amount of time a system is available to respond to requests. It is calculated: System Uptime / (System Uptime+Downtime)."
+      },
+      {
+        "question": "What is Sharding?",
+        "answer": "Sharding is a process of splitting the large logical dataset into multiple databases. It also refers to horizontal partitioning of data as it will be stored on multiple machines. By doing so, a sharded database becomes capable of handling more requests than a single large machine. Consider an example - in the following image, assume that we have around 1TB of data present in the database, when we perform sharding, we divide the large 1TB data into smaller chunks of 256GB into partitions called shards.\n\nSharding helps to scale databases by helping to handle the increased load by providing increased throughput, storage capacity and ensuring high availability."
+      },
+      {
+        "question": "How is NoSQL database different from SQL databases?",
+        "answer": "Category SQLNoSQLModelFollows relational model. Follows the non-relational model.\n\nData Deals with structured data. Deals with semi-structured data.\n\nFlexibility SQL follows a strict schema. NoSQL deals with dynamic schema and is very flexible.TransactionsFollows ACID (Atomicity, Consistency, Isolation, Durability) properties.\n\nFollows BASE (Basic Availability, Soft-state, Eventual consistency) properties.\n\nCheck out more differences here."
+      },
+      {
+        "question": "How is sharding different from partitioning?",
+        "answer": "Database Sharding - Sharding is a technique for dividing a single dataset among many databases, allowing it to be stored across multiple workstations. Larger datasets can be divided into smaller parts and stored in numerous data nodes, boosting the system’s total storage capacity. A sharded database, similarly, can accommodate more requests than a single system by dividing the data over numerous machines. Sharding, also known as horizontal scaling or scale-out, is a type of scaling in which more nodes are added to distribute the load. Horizontal scaling provides near-limitless scalability for handling large amounts of data and high-volume tasks.\n\nDatabase Partitioning - Partitioning is the process of separating stored database objects (tables, indexes, and views) into distinct portions. Large database items are partitioned to improve controllability, performance, and availability. Partitioning can enhance performance when accessing partitioned tables in specific instances. Partitioning can act as a leading column in indexes, reducing index size and increasing the likelihood of finding the most desired indexes in memory. When a large portion of one area is used in the resultset, scanning that region is much faster than accessing data scattered throughout the entire table by index. Adding and deleting sections allows for large-scale data uploading and deletion, which improves performance. Data that are rarely used can be uploaded to more affordable data storage devices.\n\nThe following table lists the differences between sharding and partitioning:\n\nShardingPartitioning Sharding is a type of partitioning and is also referred to as horizontal partitioning. Sharding can also be defined as replicating the schema and then dividing the data based on a shard key.A partition is a logical database’s split into separate, independent portions. Database partitioning is commonly used for load balancing, manageability, performance, and availability.\n\nThe advantages of sharding include the following: Increased Read/Write Throughput: Distributing the dataset across several shards increases both read and write operation capacity, as long as the read and write operations are limited to a single shard. Increased Storage Capacity: Boosting the number of shards allows for near-infinite scalability by increasing overall total storage capacity. High Availability: Every piece of data is copied since each shard is a replica set. Moreover, because the data is dispersed, even if an entire shard goes down, the database as a whole remains partially functional, with separate shards hosting different parts of the schema.\n\nThe advantages of partitioning include all that of sharding since sharding is a type of partitioning. Besides this, partitioning includes the benefits of vertical partitioning as well which involves dividing the schema of the database."
+      },
+      {
+        "question": "How is performance and scalability related to each other?",
+        "answer": "A system is said to be scalable if there is increased performance is proportional to the resources added. Generally, performance increase in terms of scalability refers to serving more work units. But this can also mean being able to handle larger work units when datasets grow. If there is a performance problem in the application, then the system will be slow only for a single user. But if there is a scalability problem, then the system may be fast for a single user but it can get slow under heavy user load on the application."
+      },
+      {
+        "question": "What is Caching? What are the various cache update strategies available in caching?",
+        "answer": "Caching refers to the process of storing file copies in a temporary storage location called cache which helps in accessing data more quickly thereby reducing site latency. The cache can only store a limited amount of data. Due to this, it is important to determine cache update strategies that are best suited for the business requirements. Following are the various caching strategies available:\n\nCache-aside: In this strategy, our application is responsible to write and read data from the storage. Cache interaction with the storage is not direct. Here, the application looks for an entry in the cache, if the result is not found, then the entry is fetched from the database and is added to the cache for further use. Memcached is an example of using this update strategy.\n\nCache-aside strategy is also known as lazy loading because only the requested entry will be cached thereby avoiding unnecessary caching of the data. Some of the disadvantages of this strategy are:\n\nIn cases of a cache miss, there would be a noticeable delay as it results in fetching data from the database and then caching it.\n\nThe chances of data being stale are more if it is updated in the database. This can be reduced by defining the time-to-live parameter which forces an update of the cache entry.\n\nWhen a cache node fails, it will be replaced by a new, empty node which results in increased latency.\n\nWrite-through: In this strategy, the cache will be considered as the main data store by the system and the system reads and writes data into it. The cache then updates the database accordingly as shown in the database.\n\nThe system adds or updates the entry in the cache.\n\nThe cache synchronously writes entries to the database. This strategy is overall a slow operation because of the synchronous write operation. However, the subsequent reads of the recently written data will be very fast. This strategy also ensures that the cache is not stale. But, there are chances that the data written in the cache might never be read. This issue can be reduced by providing appropriate TTL.\n\nWrite-behind (write-back): In this strategy, the application does the following steps:\n\nAdd or update an entry in the cacheWrite the entry into the data store asynchronously for improving the write performance. This is demonstrated in the image below:\n\nThe main disadvantage of this method is that there are chances of data loss if the cache goes down before the contents of the cache are written into the database.\n\nRefresh-ahead: Using this strategy, we can configure the cache to refresh the cache entry automatically before its expiration.\n\nThis cache strategy results in reduced latency if it can predict accurately what items are needed in future."
+      },
+      {
+        "question": "What are the various Consistency patterns available in system design?",
+        "answer": "Consistency from the CAP theorem states that every read request should get the most recently written data. When there are multiple data copies available, there arises a problem of synchronizing them so that the clients get fresh data consistently. Following are the consistency patterns available:\n\nWeak consistency: After a data write, the read request may or may not be able to get the new data. This type of consistency works well in real-time use cases like VoIP, video chat, real-time multiplayer games etc. For example, when we are on a phone call, if we lose network for a few seconds, then we lose information about what was spoken during that time.\n\nEventual consistency: Post data write, the reads will eventually see the latest data within milliseconds. Here, the data is replicated asynchronously. These are seen in DNS and email systems. This works well in highly available systems.\n\nStrong consistency: After a data write, the subsequent reads will see the latest data. Here, the data is replicated synchronously. This is seen in RDBMS and file systems and are suitable in systems requiring transactions of data."
+      },
+      {
+        "question": "What do you understand by Content delivery network?",
+        "answer": "Content delivery network or in short CDN is a globally distributed proxy server network that serves content from locations close by to the end-users. Usually, in websites, static files like HTML, CSS, JS files, images and videos are served from CDN.\n\nUsing CDN in delivering content helps to improve performance:\n\nSince users receive data from centres close to them as shown in the image below, they don't have to wait for long.\n\nLoad on the servers is reduced significantly as some of the responsibility is shared by CDNs.\n\nThere are two types of CDNs, they are:\n\nPush CDNs: Here, the content is received by the CDNs whenever changes occur on the server. The responsibility lies in us for uploading the content to CDNs. Content gets updated to the CDN only when it is modified or added which in turn maximises storage by minimising the traffic. Generally, sites with lesser traffic or content work well using push CDNs.\n\nPull CDNs: Here new content is grabbed from the server when the first user requests the content from the site. This leads to slower requests for the first time till the content gets stored/cached on the CDN. These CDNs minimizes space utilized on CDN but can lead to redundant traffic when expired files are pulled before they are changed. Websites having heavy traffic work well when used with pull CDNs."
+      },
+      {
+        "question": "What do you understand by Leader Election?",
+        "answer": "In a distributed environment where there are multiple servers contributing to the availability of the application, there can be situations where only one server has to take lead for updating third party APIs as different servers could cause problems while using the third party APIs. This server is called the primary server and the process of choosing this server is called leader election. The servers in the distributed environment have to detect when the leader server has failed and appoint another one to become a leader. This process is most suitable in high availability and strong consistency based applications by using a consensus algorithm."
+      },
+      {
+        "question": "How do you answer system design interview questions?",
+        "answer": "Ask questions to the interviewer for clarification: Since the questions are purposefully vague, it is advised to ask relevant questions to the interviewer to ensure that both you and the interviewer are on the same page. Asking questions also shows that you care about the customer requirements.\n\nGather the requirements: List all the features that are required, what are the common problems and system performance parameters that are expected by the system to handle. This step helps the interviewer to see how well you plan, expect problems and come up with solutions to each of them. Every choice matters while designing a system. For every choice, at least one pros and cons of the system needs to be listed.\n\nCome up with a design: Come up with a high-level design and low-level design solutions for each of the requirements decided. Discuss the pros and cons of the design. Also, discuss how they are beneficial to the business.\n\nThe primary objective of system design interviews is to evaluate how well a developer can plan, prioritize, evaluate various options to choose the best possible solution for a given problem."
+      },
+      {
+        "question": "What are some of the design issues in distributed systems?",
+        "answer": "Following are some of the issues found in distributed systems:\n\nHeterogeneity: The Internet allows applications to run over a heterogeneous collection of computers and networks. There would be different types of networks and the differences are masked by the usage of standard Internet protocols for communicating with each other. This becomes an issue while designing distributed applicationsOpenness: Openness represents the measure by which a system can be extended and re-implemented in different ways. In distributed systems, it specifies the degree to which new sharing services can be added and made available for client usage.\n\nSecurity: The information maintained in distributed systems need to be secure as they are valuable to the users. The confidentiality, availability and integrity of the distributed systems have to be maintained and this sometimes becomes a challenge.\n\nScalability: A system is scalable if it remains effective when there is a significant increase in the request traffic and resources. Designing a distributed system involves planning well in advance how well the system can be made scalable under varying user loads.\n\nFailure Handling: In a distributed environment, the failures are partial, meaning if some components fail, others would still function. It becomes challenging to handle these failures as it involves identifying right components where the failures occur."
+      }
+    ]
+  },
+  {
+    "title": "Design scenarios",
+    "items": [
+      {
+        "question": "Design Uber, Ola or Lyft type of systems.",
+        "answer": "These platforms help user request rides and the driver picks them up from the location and drop them at the destination selected by the user.\n\nWhat are some of the required features?\n\nReal-time service for booking ridesShould have the capability of assigning rides that lets the user reach the destination fast.\n\nShow the ETA (Estimated Time of Arrival) of the driver after booking the ride and once the ride has been started, show the ETA of the vehicle arriving at the destination.\n\nWhat are some of the common problems encountered?\n\nHow to store geographical locations for drivers always on move?\n\nHow to assign drivers to the customers efficiently?\n\nHow do you calculate the ETA of the driver arrival or the destination arrival?\n\nPossible tips for consideration:\n\nMake use of the microservices concept with fast databases for booking rides faster.\n\nEvaluate Dispatch System for assigning drivers to the users."
+      },
+      {
+        "question": "Design ATM system.",
+        "answer": "ATMs are used for depositing and withdrawing money from customers. It is also useful for checking the account balance.\n\nWhat are some of the required features?\n\nEach user should have at least one bank account that is linked to the card for performing transactions.ATM to authenticate the user based on 4 digit PIN associated with the card.\n\nUser to perform only one transaction at a given time.\n\nWhat are some of the common problems encountered?\n\nWhat happens during transaction timeout?\n\nWhat happens if the money is deducted from the bank account but the user hasn't received it from the machine?\n\nPossible tips for consideration:\n\nDivide the problem into different entities like Card, Card Reader etc and establish a relationship between each of the entities."
+      },
+      {
+        "question": "Design Web Crawler.",
+        "answer": "The Web crawler is a search engine-related service like Google, DuckDuckGo and is used for indexing website contents over the Internet for making them available for every result.\n\nWhat are some of the Required Features?\n\nDesign and develop a Scalable service for collecting information from the entire web and fetching millions of web documents.\n\nFresh data has to be fetched for every search query.\n\nWhat are some of the common problems encountered?\n\nHow to handle the updates when users are typing very fast?\n\nHow to prioritize dynamically changing web pages?\n\nPossible tips for consideration:\n\nLook into URL Frontier Architecture for implementing this system.\n\nKnow how crawling is different from scraping."
+      },
+      {
+        "question": "Design a traffic control system.",
+        "answer": "Generally, in a traffic control system, we see that the lights transition from RED To GREEN, GREEN to ORANGE and then to RED.\n\nWhat are some of the Required Features?\n\nTransition traffic lights based on the conventions.\n\nWhat are some of the common problems encountered?\n\nDetermine the time interval for which the state of the traffic lights has to change.\n\nWhat happens in worst-case scenarios where the state is wrongly shown?\n\nPossible tips for consideration:\n\nMake use of state design patterns and scheduling algorithms for the transition of the state from one colour to another."
+      },
+      {
+        "question": "Design Tic-Tac-Toe game.",
+        "answer": "Tic-tac-toe game involves two players where one player chooses 0 and the other player chooses X for marking the cells. The player who fills a row/column/diagonal with their selected character wins.\n\nWhat are some of the Required Features?\n\nSupport 2 player game where one player can be a computer.\n\nDesign algorithm to calculate the win and loss results.\n\nWhat are some of the common problems encountered?\n\nWhat happens if both players play optimally?\n\nHow to decide the winning strategy?\n\nPossible tips for consideration:\n\nIf one player is a computer, then make use of the rand() method for ensuring moves are completely random."
+      },
+      {
+        "question": "Design Netflix.",
+        "answer": "Netflix is a video streaming service.\n\nWhat are some of the Required Features?\n\nUninterrupted video streaming to be made available for the users.\n\nLikes and reviews of videos.\n\nRecommend new videos.\n\nSupport high traffic of users.\n\nWhat are some of the common problems encountered?\n\nIs it acceptable to have lags while uploading videos?\n\nWhat happens if many users are accessing the same video concurrently?\n\nPossible tips for consideration:\n\nMake use of cloud technology to store and transmit video data\n\nThere are three components of Netflix: OC (Content Delivery Network), Backend database, Client device for accessing the application."
+      },
+      {
+        "question": "Design a type-ahead search engine service.",
+        "answer": "This service partially completes the search queries by displaying n number of suggestions for completing the query that the user intended to search.\n\nWhat are some of the Required Features?\n\nService has to match partial queries with popularly searched queries.\n\nThe system has to display n number of suggestions (say 5, for example) based on the written query.\n\nThe suggestions have to be updated based on the query updation.\n\nWhat are some of the common problems encountered?\n\nHow to update the suggestions without much latency?\n\nHow to determine the most likely suggestion?\n\nAre the suggestions adapting to the user’s search results?\n\nWhen do the suggestions appear? Is it updated on the fly or once the user stops writing?\n\nPossible tips for consideration:\n\nEvaluate the usage of natural language processing for anticipating the next characters.\n\nMarkov chain rule for ranking the probabilities of top queries."
+      },
+      {
+        "question": "How do you design global file storage and file sharing services like Google Drive, Dropbox etc?",
+        "answer": "What are some of the Required Features?\n\nUsers should be able to upload, delete, share and download files over the web.\n\nFile updates should be synced across multiple devices.\n\nWhat are some of the common problems encountered?\n\nWhere to store the files?\n\nHow can you handle updates? Should the files be re-uploaded or does just the modified version has to be updated?\n\nHow to handle updation of two documents at the same time?\n\nPossible tips for consideration:\n\nConsider using chunking for splitting files into multiple sections for supporting re-uploads of a particular section rather than the whole file.\n\nMake use of cloud storage for storing the files."
+      },
+      {
+        "question": "Design an API Rate Limiter system for GitHub or Firebase sites.",
+        "answer": "API Rate Limiters limit the API calls that a service receives in a given time period for avoiding request overload. This question can start with the coding algorithm on a single machine to the distributed network.\n\nWhat are some of the Required Features?\n\nWhat is the required request count per hour or second? Let us assume that the requirement can be 10 requests per second.\n\nShould the limiter notify the user if the requests are blocked?\n\nThe limiter should handle traffic suitable according to the scale.\n\nWhat are some of the common problems encountered?\n\nHow to measure the requests per given time?\n\nHow to design the rate limiter for the distributed systems when compared to a local system?\n\nPossible tips for consideration:\n\nEvaluate the usage of sliding time windows for avoiding hourly resets.\n\nTry using a counter integer instead of a request for saving space."
+      },
+      {
+        "question": "How do you design a recommendation system?",
+        "answer": "Recommendation systems are used for helping users identify what they want efficiently by assisting them by offering various choices and alternatives based on their history or interests.\n\nWhat are some of the Required Features?\n\nDiscuss what kind of recommendation system is required - whether it is for movies, e-commerce websites, songs etc.\n\nWhat are some of the common problems encountered?\n\nFigure out how to recommend fresh and relevant content in real-time.\n\nPossible tips for consideration:\n\nDiscuss how to use the Eval component for understanding the working of the system.\n\nDiscuss how to train a collaborative filtering approach."
+      },
+      {
+        "question": "Design a parking lot system?",
+        "answer": "What are some of the Required Features?\n\nThe parking lot can have multiple levels where each level has multiple rows for parking spots.\n\nThe parking lot can support parking for cars, buses, motorcycles hence spots can be of multiple sizes.\n\nConsider the parking lot capacity at the time of designing the system.\n\nDesign appropriate pricing for each parking spot.\n\nWhat are some of the Common Problems encountered?\n\nWhat should happen to the parking lot system if every spot is occupied?\n\nAssigning parking lot spots of smaller size to vehicles of a bigger size.\n\nPossible tips for consideration:\n\nThink of an algorithm for assigning an appropriate parking spot to a vehicle.\n\nThink of different entities required for designing the system."
+      },
+      {
+        "question": "Design Facebook’s newsfeed system.",
+        "answer": "Facebook’s newsfeed allows users to see what is happening in their friend's circle, liked pages and groups followed.\n\nWhat are some of the Required Features?\n\nGenerate newsfeed using posts from other system entities that the user follows.\n\nNewsfeed posts can be of text, image, audio or video format.\n\nAppend new posts to the user’s newsfeed in close to real-time.\n\nWhat are some of the Common Problems encountered?\n\nWhat happens if the new post sees a lot of latency to get appended to the news feed?\n\nCan the algorithm handle sudden user load?\n\nWhat posts should take priority for displaying in the news feed?\n\nPossible tips for consideration:\n\nEvaluate the process of fanout for publishing posts to the followersCheck how sharding can be achieved efficiently for handling heavy user load. The feed data of a user shouldn't be put into multiple servers. Instead, sharding can be done on user ids."
+      },
+      {
+        "question": "Design a forum-like systems like Quora, Reddit or HackerNews.",
+        "answer": "These sites are meant for posting questions and answering them, showing newsfeed highlighting popular questions based on tags and related topics.\n\nWhat are some of the Required Features?\n\nUsers should be able to create public posts and apply tags to them.\n\nPosts should be sortable based on tags.\n\nPost comments in real-time by users.\n\nDisplay posts on newsfeed based on followed tags.\n\nWhat are some of the Common Problems encountered?\n\nShould it be just a web application?\n\nWhere to store the uploaded images and links?\n\nHow can you determine the related tags?\n\nHow can you distribute posts across a server network?\n\nPossible tips for consideration:\n\nCheck on using SQL database for mapping relational data between users, posts, comments, likes, tags, posts etc.\n\nIncorporate multithreading and load balancer for supporting high traffic.\n\nMake use of sharding for distributing the data across different systems.\n\nIncorporate machine learning algorithms for finding correlations between the tags."
+      },
+      {
+        "question": "How do you design a URL shortening service like TinyURL or bit.ly?",
+        "answer": "TinyURL or bit.ly takes a long URL and generates a new unique short URL. These systems are also capable of taking the shortened URL and returning the original full URL.\n\nWhat are some of the Required Features?\n\nGenerate a short URL having a length shorter than the original URL.\n\nStore the original URL and map it to the shortened one.\n\nAllow redirects in the shortened URLs.\n\nSupport custom names for short URLs.\n\nHandle multiple requests at the same time.\n\nWhat are some of the Common Problems encountered?\n\nWhat if two users input the same custom URL?\n\nWhat happens if there are more user load than expected?\n\nHow do you regulate the database storage space?\n\nPossible tips for consideration:\n\nThe concept of hashing can be used for linking original and new URLs.REST API can be used for balancing high traffic and handling front-end communication.\n\nMultithreading concept for handling multiple requests at the same time.NoSQL databases for storing original URLs."
+      },
+      {
+        "question": "Design a global chat service like Whatsapp or a facebook messenger.",
+        "answer": "What are some of the required features?\n\nAllow users to chat over the internet.\n\nProvide support for one-on-one and group chats.\n\nMessages need to be stored for better viewing.\n\nMessages need to be encrypted for security purposes.\n\nWhat are some of the common problems that can be encountered?\n\nWhat would happen to a message if it is sent without an internet connection?\n\nWill encrypting and decrypting increase the latency?\n\nHow are the messages sent and notified to the device?\n\nPossible Tips for consideration:\n\nSplit database schema into multiple tables such as user table, chat table, massage table etc.\n\nMake use of web sockets for bi-directional communication between the device and the server.\n\nMake use of push notifications for notifying the members even if they are online."
+      }
+    ]
+  },
+  {
+    "title": "System Design MCQ",
+    "items": [
+      {
+        "question": "In a System Design interview, which of the following options would be the correct sequence to follow?\nStatement I:  Specifying the key features to be included.\nStatement II:  Discuss each feature one by one.\nStatement III:  Clarifying any doubts with regards to the question asked.\nStatement IV: Clarifying if any other feature needs to be incorporated.",
+        "options": [
+          "I, II, III, IV",
+          "III, I, IV, II",
+          "IV, II, I, III",
+          "III, IV, II, I"
+        ]
+      },
+      {
+        "question": "Which of the following is not a cache update strategy available in caching?",
+        "options": [
+          "Cache-aside",
+          "Write-through",
+          "Write-behind",
+          "Refresh-ahead",
+          "None of the above"
+        ]
+      },
+      {
+        "question": "Which of the following is not true about a strong consistency pattern?",
+        "options": [
+          "After a data write, the subsequent reads will see the latest data.",
+          "The data is replicated asynchronously.",
+          "It is suitable in systems requiring transactions of data.",
+          "All of the above"
+        ]
+      },
+      {
+        "question": "Which of the following options can be a design issue in a distributed system?",
+        "options": [
+          "Scalability",
+          "Fault-tolerance",
+          "Clustering",
+          "All of the above",
+          "None of the above"
+        ]
+      },
+      {
+        "question": "Which of the following options is an important factor in determining the performance of a system?",
+        "options": [
+          "Latency",
+          "Throughput",
+          "Availability",
+          "All of the above"
+        ]
+      },
+      {
+        "question": "Which of the following options is correct about horizontal scaling and vertical scaling?",
+        "options": [
+          "Horizontal scaling requires load balancing whereas vertical scaling does not require a load balancer.",
+          "Horizontal scaling is more resistant to application failure as compared to vertical scaling.",
+          "Horizontal scaling may lead to data inconsistencies whereas this is not the case with vertical scaling.",
+          "All of the above."
+        ]
+      },
+      {
+        "question": "Which of the following options is correct about load balancing?",
+        "options": [
+          "Load balancing is responsible for preventing requests to go to unhealthy servers.",
+          "Load balancing helps to prevent resource overloading.",
+          "Load balancing aids in SSL termination and the need to install X.509 certificates on every server.",
+          "All of the above."
+        ]
+      },
+      {
+        "question": "Which of the following options is not a consistency pattern available in system design?",
+        "options": [
+          "Weak Consistency",
+          "Eventual Consistency",
+          "Strong Consistency",
+          "Permanent Consistency"
+        ]
+      },
+      {
+        "question": "Which of the following statements is/are true about sharding?",
+        "options": [
+          "Sharding refers to horizontal partitioning of data as it will be stored on multiple machines.",
+          "A sharded database becomes capable of handling more requests than a single large machine.",
+          "Sharding helps to scale databases by helping to handle the increased load by providing increased throughput, storage capacity and ensuring high availability.",
+          "All of the above"
+        ]
+      },
+      {
+        "question": "Which strategy can help you configure the cache to refresh the cache entry automatically before its expiration?",
+        "options": [
+          "Refresh-ahead",
+          "Cache aside",
+          "Refresh-through",
+          "Refresh-back"
+        ]
+      }
+    ]
+  }
+]

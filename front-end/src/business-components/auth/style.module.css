@@ -1,0 +1,7 @@
+.auth {
+  max-width: 480px;
+}
+.auth article {
+  padding: 32px;
+  box-shadow: 0 14px 50px #12377110;
+}

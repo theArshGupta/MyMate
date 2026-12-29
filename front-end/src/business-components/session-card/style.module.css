@@ -1,0 +1,13 @@
+.card a {
+  margin-right: 20px;
+}
+.card form {
+  max-width: 520px;
+  margin-top: 18px;
+}
+.card textarea {
+  margin: 6px 0;
+}
+.card p {
+  white-space: pre-line;
+}

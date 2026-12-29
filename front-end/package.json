@@ -1,0 +1,22 @@
+{
+  "name": "interview-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "npm run build && node server.js",
+    "dev": "npm start",
+    "start:web": "npm run build && node server.js --web-only",
+    "start:all": "npm run build && node server.js --with-api",
+    "build": "esbuild src/index.js --external:/*.woff2 --bundle --loader:.js=jsx --minify --outfile=public/bundle.js",
+    "watch": "npm run build -- --watch"
+  },
+  "dependencies": {
+    "@reduxjs/toolkit": "^2.17.0",
+    "esbuild": "^0.28.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-redux": "^9.3.3",
+    "react-router-dom": "^7.18.8",
+    "express": "^5.3.0"
+  }
+}

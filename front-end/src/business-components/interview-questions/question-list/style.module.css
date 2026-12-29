@@ -1,0 +1,97 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(255px, 28%) minmax(0, 1fr);
+  align-items: start;
+  gap: 4%;
+}
+.index {
+  position: sticky;
+  top: 18px;
+  max-height: calc(100dvh - 36px);
+  overflow: auto;
+  scrollbar-width: thin;
+  border: 1px solid #e8edf4;
+  box-shadow: 0 6px 24px #122b500c;
+  border-radius: 16px;
+  padding: 16px;
+}
+.index label { margin: 0 0 12px; height: 42px; font-size: 14px; }
+.index details { border: 0; border-top: 1px solid #edf0f6; margin: 0; padding: 0; }
+.index summary {
+  padding: 16px 4px;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  line-height: 1.45;
+  gap: 12px;
+}
+.index summary::-webkit-details-marker { display: none; }
+.index summary::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+.index details[open] summary::after { transform: rotate(225deg); }
+.index a {
+  display: block;
+  color: #48536b;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 10px 8px;
+  border-radius: 8px;
+  line-height: 1.55;
+}
+.index a:hover, .index .active { color: #304fe8; background: #eff2ff; }
+.reader p {
+  color: #303b56;
+  line-height: 1.8;
+  margin: 0 0 16px;
+  white-space: pre-line;
+}
+.intro { margin-bottom: 32px; }
+.reader h2 { font-size: clamp(23px, 2vw, 30px); margin: 12px 0; }
+.question {
+  padding: 20px 0;
+  border-bottom: 1px solid #e5eaf1;
+  scroll-margin-top: 10px;
+}
+.question h3 {
+  font-size: 20px;
+  line-height: 1.45;
+  margin: 0 0 16px;
+  letter-spacing: -.025em;
+}
+.question:target h3 { color: #304fe8; }
+.question pre {
+  background: #f4f7fc;
+  border-left: 3px solid #304fe8;
+  padding: 16px;
+  border-radius: 6px;
+  font: 14px/1.65 monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.question label { height: auto; padding: 12px; cursor: pointer; }
+.question input { width: auto; accent-color: #304fe8; }
+.practice {
+  display: inline-block;
+  margin-top: 24px;
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: #304fe8;
+  color: white;
+}
+@media (max-width: 760px) {
+  .layout { display: block; }
+  .index { position: static; max-height: 35vh; margin-bottom: 28px; }
+}
+@media print {
+  .layout { display: block; }
+  .index, .practice { display: none; }
+  .reader h2, .question h3 { break-after: avoid; }
+}

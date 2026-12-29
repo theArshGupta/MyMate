@@ -1,0 +1,47 @@
+.heading {
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+.roles {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 22px;
+}
+.roles button {
+  border: 1px solid #dfe4ef;
+  padding: 12px 0;
+  color: #505e78;
+  font-size: 13px;
+  border-radius: 10px;
+}
+.roles button[aria-pressed="true"] {
+  color: #304fe8;
+  background: #eef1ff;
+  border-color: #304fe8;
+}
+.form label input {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  height: 100%;
+}
+.form label input[type="tel"] {
+  height: 24px;
+  border-left: 1px solid #dfe4ef;
+  padding-left: 12px;
+}
+.countryCode { white-space: nowrap; }
+.submit {
+  margin-top: 6px;
+  width: 100%;
+  border-radius: 12px;
+  background: #304fe8;
+  padding: 15px;
+  color: white;
+}
+@media (max-width: 520px) {
+  .roles { grid-template-columns: 1fr 1fr; }
+  .roles button { padding: 9px 0; }
+}
