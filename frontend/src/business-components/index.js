@@ -1,0 +1,17 @@
+export { default as Auth } from "./auth";
+export { default as Protected } from "./dashboard";
+export { default as Discovery } from "./expert-discovery";
+export { default as Profile } from "./expert-profile";
+export { default as MentorForm } from "./mentor-registration";
+export { default as Services } from "./service-management";
+export { default as Availability } from "./availability-management";
+export { default as Booking } from "./booking";
+export { default as MyBookings } from "./my-bookings";
+export { default as Incoming } from "./incoming-bookings";
+export { default as Saved } from "./saved-experts";
+export { default as Workspace } from "./mentor-dashboard";
+export { default as Settings } from "./settings";
+export { default as Notifications } from "./notifications";
+export { default as Reviews } from "./reviews";
+export { default as Payments } from "./payments";
+export { default as Earnings } from "./earnings";

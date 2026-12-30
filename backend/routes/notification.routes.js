@@ -1,0 +1,12 @@
+import { Router } from "express";
+import { validId, query } from "../middleware/validate.js";
+import { auth } from "../middleware/auth.js";
+import { page } from "../utils/validation.js";
+import * as c from "../controllers/notification.controller.js";
+const r = Router();
+r.param("id", validId);
+r.get("/config", c.settings);
+r.get("/notifications", auth, query(page), c.list);
+r.patch("/notifications/read", auth, c.mark);
+r.patch("/notifications/:id/read", auth, c.mark);
+export default r;

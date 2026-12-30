@@ -1,6 +1,0 @@
-{
-  "watch": ["*.js", "config", "controllers", "data", "middleware", "models", "routes", "services", "utils", ".env"],
-  "ext": "js,json,env",
-  "ignore": [".data/**", "node_modules/**"],
-  "signal": "SIGTERM"
-}

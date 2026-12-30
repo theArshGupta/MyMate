@@ -1,0 +1,13 @@
+import { Router } from "express";
+import { offering } from "../utils/offering.js";
+import { page } from "../utils/validation.js";
+import { auth } from "../middleware/auth.js";
+import { query, body, validId } from "../middleware/validate.js";
+import * as c from "../controllers/service.controller.js";
+const r = Router();
+r.param("id", validId);
+r.get("/mentors/:id", c.detail);
+r.get("/services", auth, query(page), c.list);
+r.post("/services", auth, body(offering), c.create);
+r.patch("/services/:id", auth, body(offering.partial()), c.edit);
+export default r;

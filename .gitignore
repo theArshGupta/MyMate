@@ -1,5 +1,12 @@
 node_modules/
+dist/
+coverage/
 .data/
 .env
-front-end/public/bundle.js*
-front-end/public/bundle.css*
+.env.*
+!.env.example
+*.log
+*.pem
+*.key
+.DS_Store
+Thumbs.db
